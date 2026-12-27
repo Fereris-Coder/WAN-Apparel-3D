@@ -130,7 +130,7 @@ function renderGarmentStrip() {
       <button class="garment-pill ${isActive ? 'active' : ''}" data-garment="${g.id}">
         <span>${g.shortName}</span>
         <span class="tech-badge ${g.technique === 'BORDADO' ? 'bordado' : 'dtf'}">${g.technique === 'BORDADO' ? 'Bordado' : 'DTF'}</span>
-        <span class="price-tag">$${price.toFixed(0)}</span>
+        <span class="price-tag">$${price.toFixed(2)}</span>
       </button>
     `;
   }).join('');

@@ -309,8 +309,10 @@ html, body {
 
 .color-swatches {
   display: flex;
-  gap: 8px;
-  background: rgba(9, 9, 11, 0.85);
+  flex-wrap: wrap;
+  max-width: 72%;
+  gap: 7px;
+  background: rgba(9, 9, 11, 0.88);
   backdrop-filter: blur(10px);
   padding: 7px 11px;
   border-radius: 6px;
