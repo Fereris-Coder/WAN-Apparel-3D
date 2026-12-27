@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAN Apparel 3D — Panel Admin (SVGs & Producción)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="/vendor/fabric.min.js"></script>
+  <script src="/vendor/jszip.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">
+      <div class="brand-mark">WAN</div>
+      <div class="brand-title">
+        <strong>ADMIN PRODUCCIÓN</strong>
+        <span>SVGs · Pagos WhatsApp · Print-Ready</span>
+      </div>
+    </a>
+    <div class="topbar-actions">
+      <a href="/" class="btn-ghost">← Volver al Studio 3D</a>
+      <button id="btn-logout" class="btn-ghost" style="display:none;">Salir</button>
+    </div>
+  </header>
+
+  <!-- Gate PIN -->
+  <section id="pin-gate" class="admin-container" style="max-width:400px;margin-top:60px;">
+    <div class="tool-card" style="padding:22px;">
+      <h2 style="margin:0 0 8px;font-size:18px;">Acceso Administrativo WAN</h2>
+      <p style="margin:0 0 14px;font-size:12px;color:#94A3B8;">Ingresa tu PIN de taller para gestionar SVGs, confirmar pagos de WhatsApp y exportar archivos de producción.</p>
+      <input id="admin-pin-input" class="input" type="password" placeholder="PIN (por defecto: 2026)" style="margin-bottom:10px;" />
+      <button id="btn-login" class="btn-ruby" style="width:100%;">Ingresar al Panel</button>
+      <p id="pin-error" style="color:#F87171;font-size:12px;margin:8px 0 0;"></p>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <main id="admin-dashboard" class="admin-container" style="display:none;">
+    <div class="admin-tabs">
+      <button class="btn-ruby" data-admin-tab="orders">📦 Órdenes & Pagos WhatsApp</button>
+      <button class="btn-ghost" data-admin-tab="svgs">✨ Biblioteca SVG Alta Calidad</button>
+    </div>
+
+    <!-- TAB 1: ÓRDENES -->
+    <section id="tab-orders">
+      <div class="inline-row" style="justify-content:space-between;margin-bottom:14px;">
+        <div class="inline-row">
+          <select id="order-status-filter" class="input" style="width:auto;">
+            <option value="ALL">Todas las órdenes</option>
+            <option value="PENDING_PAYMENT">Pendiente de Pago (WhatsApp)</option>
+            <option value="PAID_PRODUCTION">Pagado · Listo Producción</option>
+            <option value="IN_PRODUCTION">En Producción</option>
+            <option value="SHIPPED">Enviado</option>
+          </select>
+          <button id="btn-refresh-orders" class="btn-ghost">↻ Actualizar</button>
+        </div>
+        <span id="orders-counter" style="font-size:12px;color:#94A3B8;">0 órdenes</span>
+      </div>
+      <div id="orders-grid" class="admin-grid"></div>
+    </section>
+
+    <!-- TAB 2: GESTOR DE SVGs -->
+    <section id="tab-svgs" style="display:none;">
+      <div class="tool-card" style="margin-bottom:18px;">
+        <h3><span>Subir Nuevo SVG en Alta Calidad (Validación Automática DTF / Bordado)</span></h3>
+        <form id="svg-upload-form" class="inline-row" style="gap:10px;">
+          <input id="svg-name" class="input" type="text" placeholder="Nombre del diseño (Ej. Lobo Minimal)" style="flex:1;min-width:180px;" required />
+          <input id="svg-category" class="input" type="text" placeholder="Categoría (Ej. Streetwear)" style="width:160px;" value="Streetwear" />
+          <select id="svg-technique" class="input" style="width:170px;">
+            <option value="AMBOS">DTF + Bordado</option>
+            <option value="BORDADO">Solo Bordado (Gorras)</option>
+            <option value="DTF_TEXTIL">Solo DTF Textil</option>
+          </select>
+          <input id="svg-min-cm" class="input" type="number" min="2" max="30" value="4" style="width:95px;" title="Ancho mínimo en cm" />
+          <input id="svg-file" class="input" type="file" accept=".svg,image/svg+xml" style="flex:1;min-width:200px;" required />
+          <button type="submit" class="btn-ruby">Subir & Validar SVG</button>
+        </form>
+        <p id="svg-upload-msg" style="font-size:12px;margin:8px 0 0;color:#34D399;"></p>
+      </div>
+
+      <div id="admin-svgs-grid" class="admin-grid"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

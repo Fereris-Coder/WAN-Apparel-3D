@@ -1,0 +1,67 @@
+[
+  {
+    "id": "svg-wan-master",
+    "name": "WAN Logo Oficial B&W",
+    "category": "Marca WAN",
+    "technique": "AMBOS",
+    "minWidthCm": 4,
+    "url": "/svgs/wan-logo-master.svg",
+    "active": true,
+    "embroideryReady": true,
+    "colorCount": 1,
+    "warnings": [],
+    "createdAt": "2026-12-25T16:31:32.013Z"
+  },
+  {
+    "id": "svg-wan-crown",
+    "name": "WAN Emblema Core",
+    "category": "Marca WAN",
+    "technique": "AMBOS",
+    "minWidthCm": 4,
+    "url": "/svgs/wan-emblema.svg",
+    "active": true,
+    "embroideryReady": true,
+    "colorCount": 1,
+    "warnings": [],
+    "createdAt": "2026-12-25T16:31:32.008Z"
+  },
+  {
+    "id": "svg-street-star",
+    "name": "Estrella Y2K Street",
+    "category": "Streetwear",
+    "technique": "AMBOS",
+    "minWidthCm": 5,
+    "url": "/svgs/street-star.svg",
+    "active": true,
+    "embroideryReady": true,
+    "colorCount": 1,
+    "warnings": [],
+    "createdAt": "2026-12-25T16:31:32.013Z"
+  },
+  {
+    "id": "svg-ec-condor",
+    "name": "Crest Andino Minimal",
+    "category": "Ecuador",
+    "technique": "BORDADO",
+    "minWidthCm": 5,
+    "url": "/svgs/crest-andino.svg",
+    "active": true,
+    "embroideryReady": true,
+    "colorCount": 2,
+    "warnings": [],
+    "createdAt": "2026-12-25T16:31:32.013Z"
+  },
+  {
+    "id": "svg-heavy-stamp",
+    "name": "Sello Heavyweight 400G",
+    "category": "Tipografía",
+    "technique": "DTF_TEXTIL",
+    "minWidthCm": 8,
+    "url": "/svgs/stamp-heavyweight.svg",
+    "active": true,
+    "embroideryReady": true,
+    "colorCount": 2,
+    "warnings": [],
+    "createdAt": "2026-12-25T16:31:32.013Z"
+  }
+]

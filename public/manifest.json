@@ -1,0 +1,11 @@
+{
+  "name": "WAN Apparel 3D Studio",
+  "short_name": "WAN 3D",
+  "description": "Crea tu Hoodie, Camiseta Heavyweight o Gorra Bordada en 3D pieza por pieza.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
+  "orientation": "portrait-primary",
+  "icons": []
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B0B0D" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>WAN Apparel 3D — Diseña tu Hoodie, Camiseta o Gorra Bordada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preload" href="/models/tshirt.glb" as="fetch" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="/vendor/fabric.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-mobile-view="3d">
+  <header class="topbar">
+    <a href="/" class="brand">
+      <div class="brand-mark">WAN</div>
+      <div class="brand-title">
+        <strong>APPAREL 3D</strong>
+        <span>Camino Propio · Ecuador</span>
+      </div>
+    </a>
+
+    <div class="mode-toggle" role="tablist" aria-label="Vista móvil">
+      <button class="mode-btn active" data-view="3d">3D</button>
+      <button class="mode-btn" data-view="2d">Artboard</button>
+    </div>
+
+    <div class="topbar-actions">
+      <a href="/admin" class="btn-ghost" title="Panel Administrativo">Admin</a>
+      <button id="btn-open-checkout" class="btn-ruby">Pedir · <span id="topbar-price">$18.00</span></button>
+    </div>
+  </header>
+
+  <nav id="garment-strip" class="garment-strip" aria-label="Prendas"></nav>
+
+  <main class="studio-layout">
+    <!-- Panel 1: Visor 3D -->
+    <section class="pane pane-3d">
+      <div class="pane-header">
+        <div>
+          <strong id="garment-title">Camiseta Heavyweight 240g</strong>
+          <span id="garment-tech-badge" class="tech-badge dtf" style="margin-left:8px;">DTF Textil</span>
+        </div>
+        <button id="btn-reset-cam" class="btn-ghost" style="padding:4px 9px;font-size:11px;">Centrar 3D</button>
+      </div>
+      <div class="stage-3d">
+        <div id="three-status" class="loading-pill" style="display:none;">Cargando modelo 3D...</div>
+        <div id="three-container"></div>
+        <div class="stage-3d-overlay">
+          <div id="color-swatches" class="color-swatches" title="Color de la prenda"></div>
+          <span class="telemetry-pill">360° ORBIT · LIVE UV DECAL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 2: Artboard 2D por Piezas -->
+    <section class="pane pane-artboard">
+      <div class="pane-header">
+        <strong>Artboard por Pieza</strong>
+        <div class="inline-row">
+          <button id="btn-center-obj" class="btn-ghost" style="padding:4px 8px;font-size:11px;">Centrar</button>
+          <button id="btn-delete-obj" class="btn-ghost" style="padding:4px 8px;font-size:11px;color:#F87171;">Borrar</button>
+          <button id="btn-clear-piece" class="btn-ghost" style="padding:4px 8px;font-size:11px;">Limpiar</button>
+        </div>
+      </div>
+
+      <div id="piece-tabs" class="piece-tabs"></div>
+
+      <div class="artboard-wrap">
+        <div class="artboard-stage-box">
+          <div id="guide-dim-top" class="guide-dim guide-dim-top">28 cm</div>
+          <div id="guide-dim-left" class="guide-dim guide-dim-left">36 cm</div>
+          <div class="artboard-frame" id="artboard-frame">
+            <canvas id="artboard-canvas"></canvas>
+            <div class="artboard-guides" aria-hidden="true">
+              <div class="guide-cut-line">
+                <span class="guide-tag-cut">LÍMITE DE CORTE · CLIP</span>
+              </div>
+              <div class="guide-safe-line">
+                <span class="guide-tag-safe">ZONA SEGURA</span>
+              </div>
+              <div class="guide-cross-v"></div>
+              <div class="guide-cross-h"></div>
+            </div>
+          </div>
+        </div>
+        <div id="clip-warning-pill" class="clip-warning-pill" style="display:none;">
+          ✂ Diseño cruzando el límite — la parte exterior se recortará en producción
+        </div>
+        <div id="artboard-meta" class="artboard-meta"></div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Herramientas & Gráficos SVG -->
+    <aside class="tools-pane">
+      <div id="embroidery-notice" class="embroidery-notice" style="display:none;">
+        <strong>Modo Gorra Bordada:</strong> Usa preferiblemente diseños vectoriales <strong>SVG</strong> o texto limpio (máx. 6 colores de hilo) para garantizar un bordado de alta densidad sin pérdida.
+      </div>
+
+      <div class="tool-card">
+        <h3>
+          <span>Biblioteca SVG Alta Calidad</span>
+          <span id="svg-count" style="font-weight:700;color:#fff;">0</span>
+        </h3>
+        <div id="svg-grid" class="svg-grid"></div>
+      </div>
+
+      <div class="tool-card">
+        <h3><span>Color del Diseño / Hilo</span></h3>
+        <div id="design-color-row" class="inline-row">
+          <button class="swatch" data-dcolor="#FFFFFF" style="background:#FFFFFF;" title="Blanco"></button>
+          <button class="swatch" data-dcolor="#0B0B0D" style="background:#0B0B0D;" title="Negro"></button>
+          <button class="swatch" data-dcolor="#D70308" style="background:#D70308;" title="Carmesí WAN"></button>
+          <button class="swatch" data-dcolor="#DCA429" style="background:#DCA429;" title="Oro Hilo"></button>
+          <button class="swatch" data-dcolor="#94A3B8" style="background:#94A3B8;" title="Plata"></button>
+          <button class="swatch" data-dcolor="#38BDF8" style="background:#38BDF8;" title="Glaciar"></button>
+          <input type="color" id="custom-design-color" value="#FFFFFF" style="width:28px;height:28px;border:0;background:transparent;cursor:pointer;" title="Color personalizado" />
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <h3><span>Agregar Texto</span></h3>
+        <div class="inline-row">
+          <input id="text-input" class="input" type="text" placeholder="Ej. WAN 2026 / TUYO" style="flex:1;" />
+          <button id="btn-add-text" class="btn-ruby" style="padding:8px 12px;">+ Texto</button>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <h3><span>Subir Tu Logo (SVG / PNG)</span></h3>
+        <input id="upload-image-input" type="file" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp" class="input" style="font-size:11px;" />
+      </div>
+
+      <div class="tool-card">
+        <h3><span>Talla de la Prenda</span></h3>
+        <div id="size-pills" class="size-pills"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal Checkout & Confirmación WhatsApp -->
+  <div id="checkout-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Confirmar Pedido WAN</h2>
+        <button id="btn-close-checkout" class="btn-ghost">✕</button>
+      </div>
+
+      <div id="checkout-form-step">
+        <div id="checkout-summary" style="margin-bottom:12px;"></div>
+
+        <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px;">
+          <input id="cust-name" class="input" type="text" placeholder="Tu Nombre Completo *" required />
+          <input id="cust-phone" class="input" type="tel" placeholder="Tu WhatsApp (Ej. 0991234567) *" required />
+          <input id="cust-city" class="input" type="text" placeholder="Ciudad / Dirección (Ej. Latacunga, Quito)" />
+          <select id="cust-shipping" class="input"></select>
+          <input id="cust-qty" class="input" type="number" min="1" max="100" value="1" placeholder="Cantidad" />
+          <textarea id="cust-notes" class="input" rows="2" placeholder="Notas para taller (opcional)"></textarea>
+        </div>
+
+        <button id="btn-submit-order" class="btn-ruby" style="width:100%;padding:12px;font-size:14px;">
+          Generar Código de Orden & Ver Datos de Pago
+        </button>
+      </div>
+
+      <div id="checkout-payment-step" style="display:none;">
+        <div style="text-align:center;margin-bottom:10px;">
+          <span class="status-badge status-PENDING_PAYMENT">Orden Creada · Pendiente de Pago</span>
+          <h3 id="created-order-code" style="margin:8px 0 2px;font-size:22px;letter-spacing:0.05em;">WAN-TX-0000</h3>
+          <p id="created-order-total" style="margin:0;color:#CBD5E1;font-size:14px;"></p>
+        </div>
+
+        <div id="payment-bank-details" class="bank-card"></div>
+
+        <a id="btn-whatsapp-confirm" href="#" target="_blank" rel="noopener" class="wa-btn">
+          💬 Confirmar Pago por WhatsApp
+        </a>
+        <p style="font-size:11px;color:#94A3B8;text-align:center;margin-top:8px;">
+          Al enviar el comprobante por WhatsApp, nuestro taller activa tu orden y genera los archivos de producción.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
