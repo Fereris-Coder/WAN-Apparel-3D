@@ -49,6 +49,20 @@ export class PieceArtboardManager {
       triggerSync();
     });
     this.fabricCanvas.on('object:rotating', triggerSync);
+    window.addEventListener('resize', () => this.fitToViewport());
+  }
+
+  fitToViewport() {
+    if (!this.currentPiece) return;
+    const wrap = this.canvasEl.closest('.artboard-wrap');
+    if (!wrap) return;
+    const availW = Math.max(220, wrap.clientWidth - 64);
+    const availH = Math.max(220, wrap.clientHeight - 92);
+    const scale = Math.min(availW / this.currentPiece.canvasW, availH / this.currentPiece.canvasH, 1);
+    const cssW = Math.round(this.currentPiece.canvasW * scale);
+    const cssH = Math.round(this.currentPiece.canvasH * scale);
+    this.fabricCanvas.setDimensions({ width: `${cssW}px`, height: `${cssH}px` }, { cssOnly: true });
+    this.fabricCanvas.calcOffset();
   }
 
   resetAllPieces() {
@@ -65,9 +79,9 @@ export class PieceArtboardManager {
     }
 
     this.currentPiece = piece;
-    this.fabricCanvas.setWidth(piece.canvasW);
-    this.fabricCanvas.setHeight(piece.canvasH);
+    this.fabricCanvas.setDimensions({ width: piece.canvasW, height: piece.canvasH });
     this.fabricCanvas.clear();
+    this.fitToViewport();
 
     // Aplicar ClipPath real exactamente al 4% de margen (coincide 1:1 con .guide-cut-line)
     // Así el usuario ve en vivo dónde se corta el diseño si sale del área imprimible/bordable.

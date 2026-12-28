@@ -265,6 +265,8 @@ function bindEvents() {
       document.body.dataset.mobileView = btn.dataset.view;
       if (btn.dataset.view === '3d') {
         setTimeout(() => viewer3D.resize(), 40);
+      } else {
+        setTimeout(() => artboard.fitToViewport(), 40);
       }
     });
   });

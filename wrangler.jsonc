@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "wan-apparel-3d",
   "main": "worker/index.js",
   "compatibility_date": "2026-10-06",
@@ -17,7 +17,8 @@
     {
       "binding": "DB",
       "database_name": "wan-apparel-3d-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+      "database_id": "d4a78311-209e-4ef4-9384-dd103815722c"
     }
   ]
 }
+
