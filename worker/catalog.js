@@ -45,7 +45,7 @@ export const GARMENTS = {
         canvasH: 720,
         offsetTopCm: 7,
         technique: 'DTF_TEXTIL',
-        decal: { rayOrigin: [0, 0.08, 2.5], rayDir: [0, 0, -1], size: [0.68, 0.86, 0.65], camPos: [0, 0.1, 2.7] }
+        decal: { rayOrigin: [0, 0.04, 2.5], rayDir: [0, 0, -1], size: [0.58, 0.75, 0.85], camPos: [0, 0.08, 2.7] }
       },
       {
         id: 'back',
@@ -56,7 +56,7 @@ export const GARMENTS = {
         canvasH: 800,
         offsetTopCm: 8,
         technique: 'DTF_TEXTIL',
-        decal: { rayOrigin: [0, 0.08, -2.5], rayDir: [0, 0, 1], size: [0.72, 0.94, 0.65], camPos: [0, 0.1, -2.7] }
+        decal: { rayOrigin: [0, 0.04, -2.5], rayDir: [0, 0, 1], size: [0.60, 0.80, 0.85], camPos: [0, 0.08, -2.7] }
       },
       {
         id: 'sleeve_left',
@@ -67,7 +67,7 @@ export const GARMENTS = {
         canvasH: 400,
         offsetTopCm: 12,
         technique: 'DTF_TEXTIL',
-        decal: { rayOrigin: [2.5, 0.22, 0], rayDir: [-1, 0, 0], size: [0.28, 0.28, 0.5], camPos: [2.5, 0.25, 0.6] }
+        decal: { rayOrigin: [2.5, 0.22, 0], rayDir: [-1, 0, 0], size: [0.24, 0.24, 0.65], camPos: [2.5, 0.25, 0.6] }
       },
       {
         id: 'sleeve_right',
@@ -78,7 +78,7 @@ export const GARMENTS = {
         canvasH: 400,
         offsetTopCm: 12,
         technique: 'DTF_TEXTIL',
-        decal: { rayOrigin: [-2.5, 0.22, 0], rayDir: [1, 0, 0], size: [0.28, 0.28, 0.5], camPos: [-2.5, 0.25, 0.6] }
+        decal: { rayOrigin: [-2.5, 0.22, 0], rayDir: [1, 0, 0], size: [0.24, 0.24, 0.65], camPos: [-2.5, 0.25, 0.6] }
       }
     ]
   },
@@ -114,7 +114,7 @@ export const GARMENTS = {
         canvasH: 680,
         offsetTopCm: 8,
         technique: 'DTF_TEXTIL',
-        decal: { rayOrigin: [0, 0.14, 2.5], rayDir: [0, 0, -1], size: [0.64, 0.76, 0.75], camPos: [0, 0.12, 2.8] }
+        decal: { rayOrigin: [0, 0.10, 2.5], rayDir: [0, 0, -1], size: [0.56, 0.68, 0.90], camPos: [0, 0.12, 2.8] }
       },
       {
         id: 'back',
@@ -125,7 +125,7 @@ export const GARMENTS = {
         canvasH: 760,
         offsetTopCm: 9,
         technique: 'DTF_TEXTIL',
-        decal: { rayOrigin: [0, 0.05, -2.5], rayDir: [0, 0, 1], size: [0.72, 0.90, 0.75], camPos: [0, 0.1, -2.8] }
+        decal: { rayOrigin: [0, 0.04, -2.5], rayDir: [0, 0, 1], size: [0.60, 0.76, 0.90], camPos: [0, 0.1, -2.8] }
       },
       {
         id: 'sleeve_left',
@@ -187,7 +187,7 @@ export const GARMENTS = {
         canvasH: 600,
         offsetTopCm: 8,
         technique: 'DTF_TEXTIL',
-        decal: { rayOrigin: [0, 0.14, 2.5], rayDir: [0, 0, -1], size: [0.62, 0.72, 0.75], camPos: [0, 0.12, 2.8] }
+        decal: { rayOrigin: [0, 0.10, 2.5], rayDir: [0, 0, -1], size: [0.54, 0.62, 0.90], camPos: [0, 0.12, 2.8] }
       },
       {
         id: 'back',
@@ -198,7 +198,7 @@ export const GARMENTS = {
         canvasH: 760,
         offsetTopCm: 10,
         technique: 'DTF_TEXTIL',
-        decal: { rayOrigin: [0, 0.05, -2.5], rayDir: [0, 0, 1], size: [0.72, 0.90, 0.75], camPos: [0, 0.1, -2.8] }
+        decal: { rayOrigin: [0, 0.04, -2.5], rayDir: [0, 0, 1], size: [0.60, 0.76, 0.90], camPos: [0, 0.1, -2.8] }
       },
       {
         id: 'sleeve_left',
@@ -256,7 +256,7 @@ export const GARMENTS = {
         offsetTopCm: 2,
         technique: 'BORDADO',
         maxThreadColors: 6,
-        decal: { rayOrigin: [0, 0.18, 2.5], rayDir: [0, -0.05, -1], size: [0.76, 0.38, 0.7], camPos: [0, 0.25, 2.2] }
+        decal: { rayOrigin: [0, 0.18, 2.5], rayDir: [0, -0.05, -1], size: [0.68, 0.34, 0.85], camPos: [0, 0.25, 2.2] }
       },
       {
         id: 'cap_left',
