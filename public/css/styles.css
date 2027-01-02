@@ -34,11 +34,11 @@ html, body {
 }
 
 .mobile-only { display: flex; }
-.desktop-only { display: none; }
+.desktop-only { display: none !important; }
 
 @media (min-width: 980px) {
   .mobile-only { display: none !important; }
-  .desktop-only { display: inline-flex; }
+  .desktop-only { display: inline-flex !important; }
 }
 
 /* Header — Industrial Atelier Spec Bar */
@@ -791,16 +791,17 @@ body[data-mobile-layout="focus-2d"] .studio-layout {
 }
 
 @media (max-width: 979px) {
-  .topbar { padding: 7px 10px; }
-  .brand-title span { display: none; }
-  .brand-mark { width: 30px; height: 30px; font-size: 11px; }
-  .btn-ruby { padding: 7px 11px; font-size: 12px; }
+  .topbar { padding: 6px 8px; gap: 6px; }
+  .brand-title { display: none; }
+  .brand-mark { width: 32px; height: 32px; font-size: 11px; flex-shrink: 0; }
+  .mode-btn { padding: 5px 8px; font-size: 10px; }
+  .btn-ruby { padding: 7px 10px; font-size: 11px; white-space: nowrap; flex-shrink: 0; }
   .garment-pill { padding: 6px 10px; font-size: 11px; }
   .color-swatches { max-width: 100%; padding: 5px 8px; gap: 6px; }
   .swatch { width: 19px; height: 19px; }
   .stage-3d-overlay { left: 8px; right: 8px; bottom: 8px; }
-  .artboard-wrap { padding: 4px 8px; }
-  .artboard-stage-box { padding: 16px 6px 2px 20px; }
+  .artboard-wrap { padding: 6px 8px; }
+  .artboard-stage-box { padding: 18px 6px 6px 22px; }
 
   .tools-pane {
     position: fixed;

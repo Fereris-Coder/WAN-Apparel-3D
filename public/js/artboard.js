@@ -64,9 +64,9 @@ export class PieceArtboardManager {
     const wrap = this.canvasEl.closest('.artboard-wrap');
     if (!wrap || wrap.clientWidth < 40 || wrap.clientHeight < 40) return;
     const isMobile = window.innerWidth < 980;
-    const padW = isMobile ? 36 : 64;
-    const padH = isMobile ? 36 : 86;
-    const availW = Math.max(140, wrap.clientWidth - padW);
+    const padW = isMobile ? 42 : 64;
+    const padH = isMobile ? 44 : 86;
+    const availW = Math.max(120, wrap.clientWidth - padW);
     const availH = Math.max(120, wrap.clientHeight - padH);
     const scale = Math.min(availW / this.currentPiece.canvasW, availH / this.currentPiece.canvasH, 1);
     const cssW = Math.round(this.currentPiece.canvasW * scale);
@@ -176,7 +176,9 @@ export class PieceArtboardManager {
     offscreen.width = this.currentPiece.canvasW;
     offscreen.height = this.currentPiece.canvasH;
     const ctx = offscreen.getContext('2d');
-    ctx.drawImage(this.fabricCanvas.lowerCanvasEl, 0, 0);
+    const src = this.fabricCanvas.lowerCanvasEl;
+    // Escalar explícitamente de src.width×src.height (Retina DPR 2x/3x en móviles) a canvasW×canvasH
+    ctx.drawImage(src, 0, 0, src.width, src.height, 0, 0, offscreen.width, offscreen.height);
 
     if (activeObj) {
       this.fabricCanvas.setActiveObject(activeObj);
