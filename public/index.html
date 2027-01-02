@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0B0B0D" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090B" />
   <link rel="manifest" href="/manifest.json" />
   <title>WAN Apparel 3D — Diseña tu Hoodie, Camiseta o Gorra Bordada</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,61 +22,60 @@
     }
   </script>
 </head>
-<body data-mobile-view="3d">
+<body data-mobile-layout="split">
   <header class="topbar">
     <a href="/" class="brand">
       <div class="brand-mark">WAN</div>
       <div class="brand-title">
         <strong>APPAREL 3D</strong>
-        <span>Camino Propio · Ecuador</span>
+        <span>Camino Propio</span>
       </div>
     </a>
 
-    <div class="mode-toggle" role="tablist" aria-label="Vista móvil">
-      <button class="mode-btn active" data-view="3d">3D</button>
-      <button class="mode-btn" data-view="2d">Artboard</button>
+    <div class="mode-toggle" role="tablist" aria-label="Proporción 3D y 2D">
+      <button class="mode-btn" data-layout="focus-3d" title="Más espacio 3D">3D+</button>
+      <button class="mode-btn active" data-layout="split" title="Vista dividida 3D y 2D">Split</button>
+      <button class="mode-btn" data-layout="focus-2d" title="Más espacio Artboard">2D+</button>
     </div>
 
     <div class="topbar-actions">
-      <a href="/admin" class="btn-ghost" title="Panel Administrativo">Admin</a>
-      <button id="btn-open-checkout" class="btn-ruby">Pedir · <span id="topbar-price">$18.00</span></button>
+      <a href="/admin" class="btn-ghost desktop-only" title="Panel Administrativo">Admin</a>
+      <button id="btn-open-checkout" class="btn-ruby">Pedir · <span id="topbar-price">$16.50</span></button>
     </div>
   </header>
 
   <nav id="garment-strip" class="garment-strip" aria-label="Prendas"></nav>
 
   <main class="studio-layout">
-    <!-- Panel 1: Visor 3D -->
+    <!-- Panel 1: Visor 3D (Siempre visible arriba en móvil y a la izquierda en PC) -->
     <section class="pane pane-3d">
       <div class="pane-header">
-        <div>
-          <strong id="garment-title">Camiseta Heavyweight 240g</strong>
-          <span id="garment-tech-badge" class="tech-badge dtf" style="margin-left:8px;">DTF Textil</span>
+        <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+          <strong id="garment-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Camiseta Personalizada</strong>
+          <span id="garment-tech-badge" class="tech-badge dtf">DTF</span>
         </div>
-        <button id="btn-reset-cam" class="btn-ghost" style="padding:4px 9px;font-size:11px;">Centrar 3D</button>
+        <button id="btn-reset-cam" class="btn-ghost" style="padding:4px 8px;font-size:10px;flex-shrink:0;">Centrar 3D</button>
       </div>
       <div class="stage-3d">
         <div id="three-status" class="loading-pill" style="display:none;">Cargando modelo 3D...</div>
         <div id="three-container"></div>
         <div class="stage-3d-overlay">
           <div id="color-swatches" class="color-swatches" title="Color de la prenda"></div>
-          <span class="telemetry-pill">360° ORBIT · LIVE UV DECAL</span>
+          <span class="telemetry-pill desktop-only">360° ORBIT · LIVE UV DECAL</span>
         </div>
       </div>
     </section>
 
-    <!-- Panel 2: Artboard 2D por Piezas -->
+    <!-- Panel 2: Artboard 2D por Piezas (Siempre visible debajo del 3D en móvil) -->
     <section class="pane pane-artboard">
       <div class="pane-header">
-        <strong>Artboard por Pieza</strong>
-        <div class="inline-row">
-          <button id="btn-center-obj" class="btn-ghost" style="padding:4px 8px;font-size:11px;">Centrar</button>
-          <button id="btn-delete-obj" class="btn-ghost" style="padding:4px 8px;font-size:11px;color:#F87171;">Borrar</button>
-          <button id="btn-clear-piece" class="btn-ghost" style="padding:4px 8px;font-size:11px;">Limpiar</button>
+        <div id="piece-tabs" class="piece-tabs-inline"></div>
+        <div class="inline-row" style="flex-shrink:0;">
+          <button id="btn-center-obj" class="btn-ghost" style="padding:4px 7px;font-size:10px;" title="Centrar diseño">Centrar</button>
+          <button id="btn-delete-obj" class="btn-ghost" style="padding:4px 7px;font-size:10px;color:#F87171;" title="Borrar seleccionado">✕</button>
+          <button id="btn-clear-piece" class="btn-ghost desktop-only" style="padding:4px 7px;font-size:10px;">Limpiar</button>
         </div>
       </div>
-
-      <div id="piece-tabs" class="piece-tabs"></div>
 
       <div class="artboard-wrap">
         <div class="artboard-stage-box">
@@ -86,10 +85,10 @@
             <canvas id="artboard-canvas"></canvas>
             <div class="artboard-guides" aria-hidden="true">
               <div class="guide-cut-line">
-                <span class="guide-tag-cut">LÍMITE DE CORTE · CLIP</span>
+                <span class="guide-tag-cut">CLIP</span>
               </div>
               <div class="guide-safe-line">
-                <span class="guide-tag-safe">ZONA SEGURA</span>
+                <span class="guide-tag-safe">SEGURA</span>
               </div>
               <div class="guide-cross-v"></div>
               <div class="guide-cross-h"></div>
@@ -97,19 +96,24 @@
           </div>
         </div>
         <div id="clip-warning-pill" class="clip-warning-pill" style="display:none;">
-          ✂ Diseño cruzando el límite — la parte exterior se recortará en producción
+          ✂ Cruzando límite — se recortará en el borde
         </div>
-        <div id="artboard-meta" class="artboard-meta"></div>
+        <div id="artboard-meta" class="artboard-meta desktop-only"></div>
       </div>
     </section>
 
-    <!-- Panel 3: Herramientas & Gráficos SVG -->
-    <aside class="tools-pane">
-      <div id="embroidery-notice" class="embroidery-notice" style="display:none;">
-        <strong>Modo Gorra Bordada:</strong> Usa preferiblemente diseños vectoriales <strong>SVG</strong> o texto limpio (máx. 6 colores de hilo) para garantizar un bordado de alta densidad sin pérdida.
+    <!-- Panel 3: Herramientas (Columna derecha en PC / Bottom-Sheet Drawer en móvil) -->
+    <aside id="tools-drawer" class="tools-pane">
+      <div class="drawer-header mobile-only">
+        <strong id="drawer-title">Herramientas</strong>
+        <button id="btn-close-drawer" class="btn-ghost" style="padding:4px 10px;">Listo ✓</button>
       </div>
 
-      <div class="tool-card">
+      <div id="embroidery-notice" class="embroidery-notice" style="display:none;">
+        <strong>Modo Gorra Bordada:</strong> Usa diseños vectoriales <strong>SVG</strong> o texto limpio (máx. 6 colores de hilo) para bordado de alta densidad.
+      </div>
+
+      <div class="tool-card" data-tool-section="svgs">
         <h3>
           <span>Biblioteca SVG Alta Calidad</span>
           <span id="svg-count" style="font-weight:700;color:#fff;">0</span>
@@ -117,7 +121,7 @@
         <div id="svg-grid" class="svg-grid"></div>
       </div>
 
-      <div class="tool-card">
+      <div class="tool-card" data-tool-section="color">
         <h3><span>Color del Diseño / Hilo</span></h3>
         <div id="design-color-row" class="inline-row">
           <button class="swatch" data-dcolor="#FFFFFF" style="background:#FFFFFF;" title="Blanco"></button>
@@ -130,7 +134,7 @@
         </div>
       </div>
 
-      <div class="tool-card">
+      <div class="tool-card" data-tool-section="text">
         <h3><span>Agregar Texto</span></h3>
         <div class="inline-row">
           <input id="text-input" class="input" type="text" placeholder="Ej. WAN 2026 / TUYO" style="flex:1;" />
@@ -138,17 +142,26 @@
         </div>
       </div>
 
-      <div class="tool-card">
+      <div class="tool-card" data-tool-section="upload">
         <h3><span>Subir Tu Logo (SVG / PNG)</span></h3>
         <input id="upload-image-input" type="file" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp" class="input" style="font-size:11px;" />
       </div>
 
-      <div class="tool-card">
+      <div class="tool-card" data-tool-section="size">
         <h3><span>Talla de la Prenda</span></h3>
         <div id="size-pills" class="size-pills"></div>
       </div>
     </aside>
   </main>
+
+  <!-- Dock inferior fijo de 1 pulgar (Solo móvil) -->
+  <nav id="mobile-dock" class="mobile-dock mobile-only" aria-label="Herramientas rápidas">
+    <button class="dock-btn" data-dock="svgs"><span>✦</span><small>SVGs</small></button>
+    <button class="dock-btn" data-dock="color"><span>◉</span><small>Color</small></button>
+    <button class="dock-btn" data-dock="text"><span>T</span><small>Texto</small></button>
+    <button class="dock-btn" data-dock="upload"><span>↑</span><small>Subir</small></button>
+    <button class="dock-btn" data-dock="size"><span>⊞</span><small>Talla</small></button>
+  </nav>
 
   <!-- Modal Checkout & Confirmación WhatsApp -->
   <div id="checkout-modal" class="modal-backdrop">

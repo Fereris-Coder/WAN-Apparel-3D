@@ -18,20 +18,22 @@ export class PieceArtboardManager {
       backgroundColor: 'transparent',
       preserveObjectStacking: true,
       controlsAboveOverlay: true,
+      allowTouchScrolling: false,
       selectionColor: 'rgba(215, 3, 8, 0.14)',
       selectionBorderColor: '#D70308',
       selectionLineWidth: 2
     });
 
-    // Estilo de controles táctiles amigables para móvil
+    // Estilo de controles táctiles amplios para manejo cómodo con 1 pulgar en móvil
     window.fabric.Object.prototype.set({
       cornerColor: '#D70308',
       cornerStrokeColor: '#FFFFFF',
       cornerStyle: 'circle',
-      cornerSize: 14,
+      cornerSize: window.innerWidth < 980 ? 20 : 14,
+      touchCornerSize: 36,
       transparentCorners: false,
       borderColor: '#D70308',
-      padding: 6
+      padding: 8
     });
 
     const triggerSync = () => this._scheduleSync();
@@ -50,14 +52,22 @@ export class PieceArtboardManager {
     });
     this.fabricCanvas.on('object:rotating', triggerSync);
     window.addEventListener('resize', () => this.fitToViewport());
+    const wrapEl = this.canvasEl.closest('.artboard-wrap');
+    if (wrapEl && typeof ResizeObserver !== 'undefined') {
+      this._resizeObserver = new ResizeObserver(() => this.fitToViewport());
+      this._resizeObserver.observe(wrapEl);
+    }
   }
 
   fitToViewport() {
     if (!this.currentPiece) return;
     const wrap = this.canvasEl.closest('.artboard-wrap');
-    if (!wrap) return;
-    const availW = Math.max(220, wrap.clientWidth - 64);
-    const availH = Math.max(220, wrap.clientHeight - 92);
+    if (!wrap || wrap.clientWidth < 40 || wrap.clientHeight < 40) return;
+    const isMobile = window.innerWidth < 980;
+    const padW = isMobile ? 36 : 64;
+    const padH = isMobile ? 36 : 86;
+    const availW = Math.max(140, wrap.clientWidth - padW);
+    const availH = Math.max(120, wrap.clientHeight - padH);
     const scale = Math.min(availW / this.currentPiece.canvasW, availH / this.currentPiece.canvasH, 1);
     const cssW = Math.round(this.currentPiece.canvasW * scale);
     const cssH = Math.round(this.currentPiece.canvasH * scale);

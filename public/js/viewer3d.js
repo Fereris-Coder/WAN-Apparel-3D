@@ -18,6 +18,10 @@ export class GarmentViewer3D {
     this._initScene();
     this._animate();
     window.addEventListener('resize', () => this.resize());
+    if (typeof ResizeObserver !== 'undefined') {
+      this._ro = new ResizeObserver(() => this.resize());
+      this._ro.observe(this.container);
+    }
   }
 
   _initScene() {

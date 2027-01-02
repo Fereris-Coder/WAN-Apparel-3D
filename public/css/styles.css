@@ -26,8 +26,19 @@ html, body {
   color: var(--text);
   font-family: var(--font-body);
   height: 100%;
-  overflow-x: hidden;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   -webkit-font-smoothing: antialiased;
+}
+
+.mobile-only { display: flex; }
+.desktop-only { display: none; }
+
+@media (min-width: 980px) {
+  .mobile-only { display: none !important; }
+  .desktop-only { display: inline-flex; }
 }
 
 /* Header — Industrial Atelier Spec Bar */
@@ -166,12 +177,15 @@ html, body {
 /* Garment Spec Strip */
 .garment-strip {
   display: flex;
-  gap: 8px;
-  padding: 10px 16px;
+  gap: 6px;
+  padding: 7px 10px;
   overflow-x: auto;
+  flex-shrink: 0;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
+  scrollbar-width: none;
 }
+.garment-strip::-webkit-scrollbar { display: none; }
 
 .garment-pill {
   flex: 0 0 auto;
@@ -219,18 +233,31 @@ html, body {
 .tech-badge.bordado { background: rgba(245, 158, 11, 0.16); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.4); }
 .tech-badge.dtf { background: rgba(148, 163, 184, 0.14); color: #CBD5E1; border: 1px solid rgba(148, 163, 184, 0.3); }
 
-/* Main Atelier Workspace */
+/* Main Atelier Workspace — Single-Screen Dynamic Split on Mobile + 3-Col on Desktop */
 .studio-layout {
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: 1fr;
-  min-height: calc(100vh - 118px);
+  grid-template-rows: 38% 1fr;
+  overflow: hidden;
+  padding-bottom: 56px; /* espacio reservado para el dock inferior móvil */
+}
+
+body[data-mobile-layout="focus-3d"] .studio-layout {
+  grid-template-rows: 60% 1fr;
+}
+
+body[data-mobile-layout="focus-2d"] .studio-layout {
+  grid-template-rows: 25% 1fr;
 }
 
 @media (min-width: 980px) {
   .mode-toggle { display: none; }
   .studio-layout {
     grid-template-columns: 1.08fr 1fr 336px;
-    height: calc(100vh - 116px);
+    grid-template-rows: 1fr !important;
+    padding-bottom: 0;
     overflow: hidden;
   }
 }
@@ -240,7 +267,9 @@ html, body {
   display: flex;
   flex-direction: column;
   border-right: 1px solid var(--border);
-  min-height: 430px;
+  border-bottom: 1px solid var(--border);
+  min-height: 0;
+  overflow: hidden;
 }
 
 .pane-header {
@@ -270,7 +299,7 @@ html, body {
 .stage-3d {
   position: relative;
   flex: 1;
-  min-height: 390px;
+  min-height: 0;
   background:
     radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.06) 0%, transparent 56%),
     linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
@@ -278,6 +307,7 @@ html, body {
     #09090B;
   background-size: 100% 100%, 36px 36px, 36px 36px, 100% 100%;
   overflow: hidden;
+  touch-action: none;
 }
 
 /* Registration Crosshair Corners (+) */
@@ -291,13 +321,14 @@ html, body {
   pointer-events: none;
   z-index: 5;
 }
-.stage-3d::before { top: 10px; left: 12px; }
-.stage-3d::after { top: 10px; right: 12px; }
+.stage-3d::before { top: 6px; left: 10px; }
+.stage-3d::after { top: 6px; right: 10px; }
 
 #three-container {
   width: 100%;
   height: 100%;
-  min-height: 390px;
+  min-height: 0;
+  touch-action: none;
 }
 
 .stage-3d-overlay {
@@ -462,6 +493,16 @@ html, body {
   transform-origin: center;
 }
 
+.piece-tabs-inline {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  min-width: 0;
+  flex: 1;
+  scrollbar-width: none;
+}
+.piece-tabs-inline::-webkit-scrollbar { display: none; }
+
 .artboard-frame {
   position: relative;
   border: 2px solid var(--border-strong);
@@ -470,18 +511,14 @@ html, body {
   box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
   max-width: 100%;
   overflow: hidden;
+  touch-action: none;
   transition: box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
-.artboard-frame.is-clipping {
-  border-color: var(--ruby);
-  box-shadow: 0 0 0 2px rgba(215, 3, 8, 0.45), 0 22px 50px rgba(0, 0, 0, 0.65);
-}
-
+.artboard-frame .canvas-container,
 .artboard-frame canvas {
   display: block;
-  max-width: 100%;
-  height: auto !important;
+  touch-action: none !important;
 }
 
 /* Guías técnicas no exportables (siempre visibles sobre tela oscura o clara) */
@@ -705,10 +742,94 @@ html, body {
   line-height: 1.45;
 }
 
-/* Mobile view hiding */
+/* Mobile Bottom-Sheet Drawer & 1-Thumb Dock (<980px) */
+.mobile-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  background: rgba(11, 11, 14, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-strong);
+  z-index: 60;
+  justify-content: space-around;
+  align-items: center;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.dock-btn {
+  flex: 1;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+
+.dock-btn span { font-size: 16px; line-height: 1; }
+.dock-btn small { font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; }
+.dock-btn.active { color: #FFFFFF; background: rgba(215, 3, 8, 0.18); border-top: 2px solid var(--ruby); }
+
+.drawer-header {
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.artboard-frame.is-clipping {
+  border-color: var(--ruby);
+  box-shadow: 0 0 0 2px rgba(215, 3, 8, 0.45), 0 22px 50px rgba(0, 0, 0, 0.65);
+}
+
 @media (max-width: 979px) {
-  body[data-mobile-view="3d"] .pane-artboard { display: none; }
-  body[data-mobile-view="2d"] .pane-3d { display: none; }
+  .topbar { padding: 7px 10px; }
+  .brand-title span { display: none; }
+  .brand-mark { width: 30px; height: 30px; font-size: 11px; }
+  .btn-ruby { padding: 7px 11px; font-size: 12px; }
+  .garment-pill { padding: 6px 10px; font-size: 11px; }
+  .color-swatches { max-width: 100%; padding: 5px 8px; gap: 6px; }
+  .swatch { width: 19px; height: 19px; }
+  .stage-3d-overlay { left: 8px; right: 8px; bottom: 8px; }
+  .artboard-wrap { padding: 4px 8px; }
+  .artboard-stage-box { padding: 16px 6px 2px 20px; }
+
+  .tools-pane {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 56px;
+    max-height: 48dvh;
+    z-index: 55;
+    padding: 12px 14px 16px;
+    border-top: 1px solid var(--ruby);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.78);
+    transform: translateY(120%);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .tools-pane.drawer-open {
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .tools-pane [data-tool-section] {
+    display: none;
+  }
+
+  .tools-pane.drawer-open [data-tool-section].section-active {
+    display: block;
+  }
 }
 
 /* Modal */

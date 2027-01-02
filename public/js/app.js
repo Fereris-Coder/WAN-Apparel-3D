@@ -257,19 +257,55 @@ function renderCheckoutSummary() {
 }
 
 function bindEvents() {
-  // Toggle móvil 3D / Artboard
+  // Proporción dinámica en una sola pantalla (3D+ / Split / 2D+)
   document.querySelectorAll('.mode-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.body.dataset.mobileView = btn.dataset.view;
-      if (btn.dataset.view === '3d') {
-        setTimeout(() => viewer3D.resize(), 40);
-      } else {
-        setTimeout(() => artboard.fitToViewport(), 40);
-      }
+      document.body.dataset.mobileLayout = btn.dataset.layout;
+      requestAnimationFrame(() => {
+        viewer3D.resize();
+        artboard.fitToViewport();
+      });
     });
   });
+
+  // Dock inferior móvil -> Bottom-Sheet Drawer (sin salir de la pantalla principal)
+  const toolsDrawer = document.getElementById('tools-drawer');
+  const drawerTitle = document.getElementById('drawer-title');
+  const dockTitles = {
+    svgs: 'Biblioteca SVG Alta Calidad',
+    color: 'Color del Diseño / Hilo',
+    text: 'Agregar Texto',
+    upload: 'Subir Tu Logo',
+    size: 'Talla de la Prenda'
+  };
+  let activeDock = null;
+
+  function closeMobileDrawer() {
+    activeDock = null;
+    if (toolsDrawer) toolsDrawer.classList.remove('drawer-open');
+    document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  document.querySelectorAll('.dock-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.dock;
+      if (activeDock === target) {
+        closeMobileDrawer();
+        return;
+      }
+      activeDock = target;
+      document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('[data-tool-section]').forEach(sec => {
+        sec.classList.toggle('section-active', sec.dataset.toolSection === target);
+      });
+      if (drawerTitle) drawerTitle.textContent = dockTitles[target] || 'Herramientas';
+      if (toolsDrawer) toolsDrawer.classList.add('drawer-open');
+    });
+  });
+
+  document.getElementById('btn-close-drawer')?.addEventListener('click', closeMobileDrawer);
 
   // Cambio de prenda
   els.garmentStrip.addEventListener('click', (e) => {
@@ -302,12 +338,15 @@ function bindEvents() {
     selectPiece(btn.dataset.piece);
   });
 
-  // Agregar SVG del catálogo
+  // Agregar SVG del catálogo (en móvil cierra el drawer para editar de inmediato sobre 2D+3D)
   els.svgGrid.addEventListener('click', (e) => {
     const tile = e.target.closest('[data-svg-id]');
     if (!tile) return;
     const rec = state.svgs.find(s => s.id === tile.dataset.svgId);
-    if (rec) artboard.addSvgFromUrl(rec);
+    if (rec) {
+      artboard.addSvgFromUrl(rec);
+      closeMobileDrawer();
+    }
   });
 
   // Recolorear diseño/hilo seleccionado
@@ -326,6 +365,7 @@ function bindEvents() {
   document.getElementById('btn-add-text').addEventListener('click', () => {
     artboard.addText(els.textInput.value, els.customDesignColor.value);
     els.textInput.value = '';
+    closeMobileDrawer();
   });
 
   // Subir archivo propio (SVG o PNG)
